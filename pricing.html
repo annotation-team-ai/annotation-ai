@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans - AI Data Annotation</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Fallback pricing data and JS-YAML library -->
+    <script src="assets/js/prices.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+</head>
+
+<body class="pt-20">
+    <!-- Grid Backdrop Overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- Glowing Accent Orbs -->
+    <div class="glow-orb w-[450px] h-[450px] bg-cyan-700 top-1/4 -left-48" style="animation-delay: -2s;"></div>
+    <div class="glow-orb w-[500px] h-[500px] bg-purple-900 bottom-1/4 -right-64" style="animation-delay: -5s;"></div>
+
+    <!-- Header Navigation -->
+    <header class="fixed w-full top-0 left-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-black tracking-wider text-glow-gradient flex items-center gap-2">
+                <i class="fa-solid fa-brain text-cyan-400"></i> ANNOTATE.AI
+            </a>
+            <nav class="hidden md:flex space-x-8 font-medium text-gray-300">
+                <a href="index.html" class="hover:text-cyan-400 transition text-slate-300">Home</a>
+                <a href="services.html" class="hover:text-cyan-400 transition text-slate-300">Services</a>
+                <a href="pricing.html" class="text-cyan-400 hover:text-cyan-300 transition">Pricing</a>
+                <a href="portfolio.html" class="hover:text-cyan-400 transition text-slate-300">Portfolio</a>
+                <a href="about.html" class="hover:text-cyan-400 transition text-slate-300">About</a>
+                <a href="contact.html" class="hover:text-cyan-400 transition text-slate-300">Contact</a>
+            </nav>
+            <button id="menu-toggle-btn"
+                class="md:hidden text-gray-300 hover:text-cyan-400 focus:outline-none transition">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="absolute left-0 w-full flex flex-col items-center py-6 space-y-4 md:hidden">
+            <a href="index.html" class="text-lg text-slate-300 hover:text-cyan-400 transition">Home</a>
+            <a href="services.html" class="text-lg text-slate-300 hover:text-cyan-400 transition">Services</a>
+            <a href="pricing.html" class="text-lg text-cyan-400 hover:text-cyan-300 transition">Pricing</a>
+            <a href="portfolio.html"
+                class="text-lg text-slate-300 hover:text-cyan-400 transition text-slate-300">Portfolio</a>
+            <a href="about.html" class="text-lg text-slate-300 hover:text-cyan-400 transition text-slate-300">About</a>
+            <a href="contact.html" class="text-lg hover:text-cyan-455 transition text-slate-300">Contact</a>
+        </div>
+    </header>
+
+    <!-- Pricing Title Section -->
+    <section class="py-16 max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span
+                class="text-xs font-bold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full">Transparent
+                Pricing</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold mt-4 mb-4 text-glow-gradient">Annotation Cost Model</h1>
+            <p class="text-slate-400 text-sm md:text-base">Calculate custom dataset estimations dynamically from our
+                primary rates structure.</p>
+        </div>
+
+        <!-- Global Currency Selector Section -->
+        <div class="flex justify-end mb-8 relative z-20">
+            <div
+                class="inline-flex items-center gap-3 bg-slate-950/80 border border-slate-900 rounded-xl px-4 py-2 hover:border-cyan-500/30 transition shadow-lg">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-earth-americas text-cyan-400"></i> Display Currency:
+                </span>
+                <select id="currency-selector"
+                    class="bg-transparent border-0 text-cyan-400 font-bold focus:outline-none cursor-pointer text-sm pr-2">
+                    <option value="INR" class="bg-slate-950 text-slate-100" selected>INR (₹)</option>
+                    <option value="USD" class="bg-slate-950 text-slate-100">USD ($)</option>
+                    <option value="EUR" class="bg-slate-950 text-slate-100">EUR (€)</option>
+                    <option value="GBP" class="bg-slate-950 text-slate-100">GBP (£)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <!-- Left Side: Interactive Pricing Calculator Card -->
+            <div class="lg:col-span-5 rank-calculator">
+                <div class="card-3d p-6 relative w-full">
+                    <div class="card-3d-content space-y-6">
+                        <div class="border-b border-slate-900 pb-4 mb-2">
+                            <h3 class="text-xl font-bold flex items-center gap-2 text-white">
+                                <i class="fa-solid fa-calculator text-cyan-400"></i> Estimate Calculator
+                            </h3>
+                            <p class="text-slate-500 text-xs mt-1">Get an instant pipeline projection estimate.</p>
+                        </div>
+
+                        <!-- Dropdowns -->
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">1.
+                                    Data Modality</label>
+                                <select id="calc-modality"
+                                    class="w-full bg-slate-950/80 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400 transition animate-none">
+                                    <option value="" disabled selected>Select Modality...</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">2.
+                                    Labeling Method</label>
+                                <select id="calc-method" disabled
+                                    class="w-full bg-slate-950/80 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed transition">
+                                    <option value="" disabled selected>Select Modality first...</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">3.
+                                        Sample Volume</label>
+                                    <span id="volume-display"
+                                        class="text-xs font-bold text-cyan-400 bg-cyan-950/80 border border-cyan-800 px-2 py-0.5 rounded">1,000
+                                        samples</span>
+                                </div>
+                                <input type="range" id="calc-volume" min="100" max="50000" step="100" value="1000"
+                                    class="w-full accent-cyan-400 cursor-ew-resize bg-slate-900 h-2 rounded-lg">
+                                <div class="flex justify-between text-[10px] text-slate-500 mt-1 px-1">
+                                    <span>100</span>
+                                    <span>10,000</span>
+                                    <span>25,000</span>
+                                    <span>50,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Estimation Outputs -->
+                        <div class="bg-slate-950/90 border border-slate-900 rounded-xl p-5 space-y-4 text-center">
+                            <div class="text-[10px] uppercase font-bold tracking-widest text-slate-500">Projected
+                                Estimate</div>
+                            <div class="text-4xl font-extrabold text-glow-gradient tracking-tight" id="estimated-cost">
+                                ₹0.00</div>
+                            <div class="text-[10px] text-slate-500" id="calculation-breakdown">Select parameters to run
+                                calculations</div>
+
+                            <div class="pt-2">
+                                <a href="contact.html" class="btn-premium w-full text-center text-xs py-2.5">
+                                    Book Pipeline <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Modal Cards Grid Displaying price.yml list -->
+            <div class="lg:col-span-7 space-y-8" id="modalities-container">
+                <!-- Skeleton Loader while YAML is loading -->
+                <div class="text-center py-12 text-slate-400 space-y-4">
+                    <i class="fa-solid fa-spinner fa-spin text-3xl text-cyan-400"></i>
+                    <p class="text-sm font-medium">Acquiring current rates table...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 text-center text-slate-500 text-sm relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <span class="font-bold text-slate-400 flex items-center gap-2">
+                <i class="fa-solid fa-brain text-cyan-400"></i> ANNOTATE.AI
+            </span>
+            <p>&copy; 2026 AI Annotation Services. All rights reserved.</p>
+            <div class="flex space-x-6 text-slate-400 font-medium text-xs">
+                <a href="about.html" class="hover:text-cyan-400 transition">About</a>
+                <a href="services.html" class="hover:text-cyan-400 transition">Services</a>
+                <a href="pricing.html" class="hover:text-cyan-400 transition text-cyan-400">Pricing</a>
+                <a href="contact.html" class="hover:text-cyan-400 transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+
+    <!-- Page Specific Script logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let pricingData = null;
+            let currentCurrency = 'INR';
+
+            // Select DOM Elements
+            const modSelect = document.getElementById('calc-modality');
+            const methSelect = document.getElementById('calc-method');
+            const volumeRange = document.getElementById('calc-volume');
+            const volumeDisplay = document.getElementById('volume-display');
+            const costDisplay = document.getElementById('estimated-cost');
+            const breakdownDisplay = document.getElementById('calculation-breakdown');
+
+
+            // Conversion rates from INR
+            const currencies = {
+                INR: { symbol: '₹', rate: 1.0 },
+                USD: { symbol: '$', rate: 0.012 },
+                EUR: { symbol: '€', rate: 0.011 },
+                GBP: { symbol: '£', rate: 0.0094 }
+            };
+
+            const currencySelector = document.getElementById('currency-selector');
+            if (currencySelector) {
+                currencySelector.addEventListener('change', (e) => {
+                    currentCurrency = e.target.value;
+                    if (pricingData) {
+                        renderPricingModalityCards(pricingData);
+                        updateCalculatorOptions();
+                        updateCalculation();
+                    }
+                });
+            }
+
+            // 1. Initial configuration load using preloaded fallback prices.js data
+            try {
+                if (window.pricingData) {
+                    pricingData = window.pricingData;
+                    renderPricingModalityCards(pricingData);
+                    initCalculator(pricingData);
+                }
+            } catch (initErr) {
+                console.error('Initialization error using prices.js:', initErr);
+                document.getElementById('modalities-container').innerHTML = `
+                    <div class="bg-rose-950/20 border border-rose-500/30 p-6 rounded-xl text-center">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-500 text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg text-rose-200 mb-2">Initialization Error</h3>
+                        <p class="text-[11px] text-slate-400 mb-2">${initErr.message}</p>
+                        <pre class="bg-black/50 text-[10px] text-teal-400 p-3 rounded text-left overflow-x-auto">${initErr.stack}</pre>
+                    </div>
+                `;
+            }
+
+            // 2. Fetch price.yml dynamically to support live updates when running on a web server
+            fetch('price.yml')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Failed to load price.yml (Status: ${response.status})`);
+                    }
+                    return response.text();
+                })
+                .then(yamlContent => {
+                    pricingData = jsyaml.load(yamlContent);
+                    renderPricingModalityCards(pricingData);
+                    initCalculator(pricingData);
+                })
+                .catch(err => {
+                    console.warn('Dynamic price.yml update failed, using preloaded data:', err);
+                    if (!pricingData) {
+                        document.getElementById('modalities-container').innerHTML = `
+                            <div class="bg-rose-950/20 border border-rose-500/30 p-6 rounded-xl text-center">
+                                <i class="fa-solid fa-triangle-exclamation text-rose-500 text-3xl mb-4"></i>
+                                <h3 class="font-bold text-lg text-rose-200 mb-2">Error Loading Pricing Table</h3>
+                                <p class="text-xs text-slate-400">Could not retrieve standard rates configuration structure. (Reason: ${err.message})</p>
+                            </div>
+                        `;
+                    }
+                });
+
+            // Format helper function based on selected currency
+            function formatPrice(baseInrPrice) {
+                const config = currencies[currentCurrency];
+                const converted = baseInrPrice * config.rate;
+                return `${config.symbol}${converted.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            }
+
+            function renderPricingModalityCards(data) {
+                const container = document.getElementById('modalities-container');
+                if (!container || !data.modalities) return;
+
+                container.innerHTML = ''; // Clear loader
+
+                Object.keys(data.modalities).forEach(key => {
+                    const mod = data.modalities[key];
+
+                    const card = document.createElement('div');
+                    card.className = 'card-3d p-6 relative w-full mb-6';
+
+                    let methodsHTML = '';
+                    Object.keys(mod.methods).forEach(mKey => {
+                        const m = mod.methods[mKey];
+                        methodsHTML += `
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border border-slate-900 rounded-xl bg-slate-950/50 hover:bg-slate-950 transition">
+                                <div class="space-y-1">
+                                    <h4 class="font-bold text-sm text-slate-100 flex items-center gap-2">
+                                        ${m.name}
+                                    </h4>
+                                    <p class="text-[11px] text-slate-400 max-w-lg leading-relaxed">${m.description}</p>
+                                </div>
+                                <div class="text-right flex flex-row sm:flex-col items-baseline sm:items-end justify-between sm:justify-center border-t sm:border-t-0 border-slate-900 pt-2 sm:pt-0">
+                                    <span class="text-lg font-extrabold text-cyan-400">${formatPrice(m.price_per_100)}</span>
+                                    <span class="text-[9px] text-slate-500 uppercase tracking-widest">per 100 samples</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    card.innerHTML = `
+                        <div class="card-3d-content space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-xl text-cyan-400">
+                                    <i class="${mod.icon}"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-100">${mod.name}</h3>
+                                    <p class="text-slate-500 text-xs">Standardized labeling methodologies</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                ${methodsHTML}
+                            </div>
+                        </div>
+                    `;
+
+                    container.appendChild(card);
+                });
+
+                // Initialize Tilt on dynamically rendered cards
+                if (typeof init3DCardTilt === 'function') {
+                    init3DCardTilt();
+                }
+            }
+
+
+
+            function updateCalculatorOptions() {
+                if (!modSelect || !methSelect || !pricingData) return;
+                const modKey = modSelect.value;
+                if (!modKey) return;
+
+                const selectedMethodKey = methSelect.value;
+                methSelect.innerHTML = '<option value="" disabled selected>Select method...</option>';
+                methSelect.disabled = false;
+
+                const mod = pricingData.modalities[modKey];
+                Object.keys(mod.methods).forEach(mKey => {
+                    const m = mod.methods[mKey];
+                    const option = document.createElement('option');
+                    option.value = mKey;
+                    option.textContent = `${m.name} (${formatPrice(m.price_per_100)})`;
+                    methSelect.appendChild(option);
+                });
+
+                if (selectedMethodKey && mod.methods[selectedMethodKey]) {
+                    methSelect.value = selectedMethodKey;
+                }
+            }
+
+            function updateCalculation() {
+                if (!modSelect || !methSelect || !volumeRange || !pricingData) return;
+                const modKey = modSelect.value;
+                const methKey = methSelect.value;
+                const volume = parseInt(volumeRange.value);
+
+                if (!modKey || !methKey) {
+                    const symbol = currencies[currentCurrency].symbol;
+                    costDisplay.textContent = `${symbol}0.00`;
+                    breakdownDisplay.textContent = 'Select parameters to run calculations';
+                    return;
+                }
+
+                const method = pricingData.modalities[modKey].methods[methKey];
+                const baseRate = method.price_per_100;
+                const config = currencies[currentCurrency];
+                const convertedRate = baseRate * config.rate;
+                const totalCost = (volume / 100) * convertedRate;
+
+                costDisplay.textContent = `${config.symbol}${totalCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                breakdownDisplay.textContent = `${volume.toLocaleString()} samples @ ${config.symbol}${convertedRate.toFixed(4)} per 100`;
+            }
+
+            function initCalculator(data) {
+                if (!modSelect || !data.modalities) return;
+                const currentVal = modSelect.value;
+
+                // Populates modalities
+                modSelect.innerHTML = '<option value="" disabled selected>Select Modality...</option>';
+                Object.keys(data.modalities).forEach(key => {
+                    const option = document.createElement('option');
+                    option.value = key;
+                    option.textContent = data.modalities[key].name;
+                    modSelect.appendChild(option);
+                });
+
+                // Restore selection if it existed
+                if (currentVal && data.modalities[currentVal]) {
+                    modSelect.value = currentVal;
+                    updateCalculatorOptions();
+                    updateCalculation();
+                }
+            }
+
+            // Bind Event Listeners Once
+            if (modSelect && methSelect && volumeRange) {
+                modSelect.addEventListener('change', () => {
+                    updateCalculatorOptions();
+                    updateCalculation();
+                });
+
+                methSelect.addEventListener('change', updateCalculation);
+
+                volumeRange.addEventListener('input', () => {
+                    const value = parseInt(volumeRange.value);
+                    if (volumeDisplay) {
+                        volumeDisplay.textContent = `${value.toLocaleString()} samples`;
+                    }
+                    updateCalculation();
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

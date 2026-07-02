@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset Portfolio - AI Quality Datasets</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="pt-20">
+    <!-- Grid Backdrop Overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- Glowing Accent Orbs -->
+    <div class="glow-orb w-96 h-96 bg-cyan-700 top-1/4 -left-48" style="animation-delay: -2s;"></div>
+    <div class="glow-orb w-[500px] h-[500px] bg-purple-900 bottom-1/4 -right-64" style="animation-delay: -5s;"></div>
+
+    <!-- Header Navigation -->
+    <header class="fixed w-full top-0 left-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-black tracking-wider text-glow-gradient flex items-center gap-2">
+                <i class="fa-solid fa-brain text-cyan-400"></i> ANNOTATE.AI
+            </a>
+            <nav class="hidden md:flex space-x-8 font-medium text-gray-300">
+                <a href="index.html" class="hover:text-cyan-400 transition text-slate-300">Home</a>
+                <a href="services.html" class="hover:text-cyan-400 transition text-slate-300">Services</a>
+                <a href="pricing.html" class="hover:text-cyan-400 transition text-slate-300">Pricing</a>
+                <a href="portfolio.html" class="text-cyan-400 hover:text-cyan-300 transition">Portfolio</a>
+                <a href="about.html" class="hover:text-cyan-400 transition text-slate-300">About</a>
+                <a href="contact.html" class="hover:text-cyan-400 transition text-slate-300">Contact</a>
+            </nav>
+            <button id="menu-toggle-btn"
+                class="md:hidden text-gray-300 hover:text-cyan-400 focus:outline-none transition">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="absolute left-0 w-full flex flex-col items-center py-6 space-y-4 md:hidden">
+            <a href="index.html" class="text-lg text-slate-300 hover:text-cyan-400 transition">Home</a>
+            <a href="services.html" class="text-lg text-slate-300 hover:text-cyan-400 transition">Services</a>
+            <a href="pricing.html" class="text-lg text-slate-300 hover:text-cyan-400 transition">Pricing</a>
+            <a href="portfolio.html" class="text-lg text-cyan-400 hover:text-cyan-300 transition">Portfolio</a>
+            <a href="about.html" class="text-lg hover:text-cyan-400 transition text-slate-300">About</a>
+            <a href="contact.html" class="text-lg hover:text-cyan-400 transition text-slate-300">Contact</a>
+        </div>
+    </header>
+
+    <!-- Portfolio Details Section -->
+    <section class="py-16 max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span
+                class="text-xs font-bold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full">Interactive
+                Playgrounds</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold mt-4 mb-4 text-glow-gradient">Our Labeling Precision</h1>
+            <p class="text-slate-450 text-sm">Explore interactive live simulations of our annotation pipelines across
+                all major modality platforms.</p>
+        </div>
+
+        <!-- Modality Selector Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10 max-w-4xl mx-auto">
+            <button onclick="switchPortfolioTab('cv')" id="tab-btn-cv"
+                class="portfolio-tab-btn active px-4 py-2.5 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer">
+                <i class="fa-regular fa-image text-cyan-400"></i> Computer Vision
+            </button>
+            <button onclick="switchPortfolioTab('video')" id="tab-btn-video"
+                class="portfolio-tab-btn px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer hover:border-cyan-500/30 hover:text-slate-100">
+                <i class="fa-solid fa-video text-cyan-400"></i> Video Labeling
+            </button>
+            <button onclick="switchPortfolioTab('text')" id="tab-btn-text"
+                class="portfolio-tab-btn px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer hover:border-cyan-500/30 hover:text-slate-100">
+                <i class="fa-solid fa-file-invoice text-cyan-400"></i> Text Structuring
+            </button>
+            <button onclick="switchPortfolioTab('nlp')" id="tab-btn-nlp"
+                class="portfolio-tab-btn px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer hover:border-cyan-500/30 hover:text-slate-100">
+                <i class="fa-solid fa-align-left text-cyan-400"></i> NLP & NER
+            </button>
+            <button onclick="switchPortfolioTab('audio')" id="tab-btn-audio"
+                class="portfolio-tab-btn px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer hover:border-cyan-500/30 hover:text-slate-100">
+                <i class="fa-solid fa-microphone text-cyan-400"></i> Audio Transcription
+            </button>
+            <button onclick="switchPortfolioTab('medical')" id="tab-btn-medical"
+                class="portfolio-tab-btn px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer hover:border-cyan-500/30 hover:text-slate-100">
+                <i class="fa-solid fa-heart-pulse text-cyan-400"></i> Medical Image & Segmentation
+            </button>
+        </div>
+
+        <!-- PLAYGROUND CONTAINERS -->
+        <div
+            class="relative max-w-5xl mx-auto rounded-3xl border border-slate-900 bg-slate-950/50 p-6 md:p-8 backdrop-blur-md mb-24">
+
+            <!-- 1. COMPUTER VISION PLAYGROUND -->
+            <div id="portfolio-play-cv" class="portfolio-play-block transition-opacity duration-300">
+                <h3 class="text-xl font-bold mb-2 flex items-center gap-2"><i
+                        class="fa-regular fa-image text-cyan-400"></i> Bounding Box & Polygon Calibration</h3>
+                <p class="text-slate-450 text-xs mb-6">Drag the center slider left and right to inspect the quality gap
+                    between raw sensory feeding and our validated annotation filters.</p>
+
+                <!-- Split slider container -->
+                <div class="slider-container max-w-4xl mx-auto">
+                    <div class="slider-img slider-before" style="background-image: url('assets/img/raw_street.png');">
+                    </div>
+                    <div class="slider-img slider-after">
+                        <div class="slider-after-img" style="background-image: url('assets/img/annotated_street.png');">
+                        </div>
+                    </div>
+                    <div class="slider-handle">
+                        <div class="slider-button"><i class="fa-solid fa-arrows-left-right"></i></div>
+                    </div>
+                    <div class="slider-label label-before">Raw Feed</div>
+                    <div class="slider-label label-after text-cyan-400 border-cyan-400/40">Cleanly Labeled AI Feed</div>
+                </div>
+            </div>
+
+            <!-- 2. VIDEO LABELING PLAYGROUND -->
+            <div id="portfolio-play-video" class="portfolio-play-block hidden transition-opacity duration-300">
+                <h3 class="text-xl font-bold mb-2 flex items-center gap-2"><i
+                        class="fa-solid fa-video text-cyan-400"></i> Object Tracking & Frame Interpolation</h3>
+                <p class="text-slate-450 text-xs mb-6">Select a seek frame or hit play to simulate real-time bounding
+                    box interpolation across multiple continuous video frames.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch pt-2">
+                    <!-- Video Canvas simulation panel -->
+                    <div
+                        class="md:col-span-7 bg-slate-900/60 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between relative min-h-[340px]">
+
+                        <div
+                            class="absolute top-3 left-3 text-[10px] text-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/40 px-2 py-0.5 rounded">
+                            Mode: Linear Bounding Interpolation
+                        </div>
+
+                        <!-- Video Graphic Area -->
+                        <div
+                            class="relative w-full h-56 bg-slate-950 rounded-xl overflow-hidden border border-slate-800 flex items-center justify-center mt-6">
+                            <!-- Background Grid patterns to mimic video scene -->
+                            <div
+                                class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-35">
+                            </div>
+
+                            <!-- Static lane lines to mimic street environment -->
+                            <div
+                                class="absolute bottom-0 w-full h-1/3 border-t border-slate-800 border-dashed transform skew-x-12">
+                            </div>
+
+                            <!-- Bounding box representing target moving car -->
+                            <div id="video-target-box"
+                                class="absolute border-2 border-cyan-400 bg-cyan-400/10 rounded transition-all duration-100 flex flex-col justify-start p-1 text-[8px] font-mono text-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.2)]"
+                                style="left: 20%; top: 45%; width: 70px; height: 50px;">
+                                <div class="font-bold bg-cyan-950/80 px-1 rounded truncate">ID: Vehicle-07</div>
+                                <div id="video-target-coords">x:120 y:240</div>
+                            </div>
+
+                            <!-- Path trail line -->
+                            <svg id="video-path-trail"
+                                class="absolute inset-0 w-full h-full pointer-events-none opacity-50">
+                                <path d="M 70 120 C 180 180, 290 80, 420 160" fill="none"
+                                    stroke="rgba(6, 182, 212, 0.4)" stroke-width="2" stroke-dasharray="4" />
+                            </svg>
+                        </div>
+
+                        <!-- Progress Bar & Slider control -->
+                        <div class="mt-4 flex items-center gap-3">
+                            <button onclick="toggleVideoDemo()" id="btn-video-play"
+                                class="w-10 h-10 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 flex items-center justify-center transition-all cursor-pointer shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+                                <i id="icon-video-play" class="fa-solid fa-play text-sm"></i>
+                            </button>
+                            <div class="flex-1">
+                                <input id="video-frame-slider" type="range" min="1" max="100" value="20"
+                                    oninput="adjustVideoFrame(this.value)"
+                                    class="w-full accent-cyan-400 bg-slate-950 h-1.5 rounded-lg cursor-ew-resize">
+                            </div>
+                            <span id="video-frame-indicator"
+                                class="text-[10px] font-mono text-cyan-400 bg-cyan-950/80 border border-cyan-800/60 px-2 py-0.5 rounded">Frame
+                                20 / 100</span>
+                        </div>
+                    </div>
+
+                    <!-- Video Annotation Controls Panel -->
+                    <div
+                        class="md:col-span-5 bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                        <div class="space-y-6">
+                            <h4
+                                class="text-xs font-bold uppercase tracking-wider text-slate-450 border-b border-slate-900 pb-2">
+                                Interpolation Controls
+                            </h4>
+
+                            <!-- Coordinate Interpolator Selection -->
+                            <div>
+                                <label class="text-xs font-semibold text-slate-300 block mb-2">Tracking Logic</label>
+                                <select id="video-tracking-select" onchange="changeVideoTracking(this.value)"
+                                    class="w-full text-xs bg-slate-900 text-slate-200 border border-slate-800 rounded p-2 focus:outline-none focus:border-cyan-500">
+                                    <option value="linear">Linear Matrix Interpolation</option>
+                                    <option value="kalman">Kalman Filter Predictor</option>
+                                    <option value="manual">Manual Keyframe Spline</option>
+                                </select>
+                            </div>
+
+                            <!-- Path Trail Toggles -->
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold text-slate-300 block">Visualize Motion Vector
+                                        Trail</span>
+                                    <span class="text-[10px] text-slate-500">Displays predicted coordinate
+                                        curves.</span>
+                                </div>
+                                <input type="checkbox" id="video-trail-check" checked
+                                    onchange="toggleVideoTrail(this.checked)"
+                                    class="w-4 h-4 accent-cyan-400 cursor-pointer">
+                            </div>
+
+                            <!-- Calibration Speed Selection -->
+                            <div>
+                                <span class="text-xs font-semibold text-slate-300 block mb-2">Active Annotation
+                                    Classes</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="bg-cyan-950/60 text-cyan-300 text-[10px] px-2.5 py-1 rounded border border-cyan-800/30">Vehicle
+                                        (Car)</span>
+                                    <span
+                                        class="bg-slate-900 text-slate-450 text-[10px] px-2.5 py-1 rounded border border-slate-800">Pedestrian</span>
+                                    <span
+                                        class="bg-slate-900 text-slate-450 text-[10px] px-2.5 py-1 rounded border border-slate-800">Traffic
+                                        Light</span>
+                                    <span
+                                        class="bg-slate-900 text-slate-450 text-[10px] px-2.5 py-1 rounded border border-slate-800">Lane
+                                        Line</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-900 pt-4 mt-6">
+                            <span class="flex items-center gap-2 text-[10px] text-slate-500">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i> Video Tracking Confidence:
+                                99.8%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. TEXT EXTRACTION & STRUCTURING PLAYGROUND -->
+            <div id="portfolio-play-text" class="portfolio-play-block hidden transition-opacity duration-300">
+                <h3 class="text-xl font-bold mb-2 flex items-center gap-2"><i
+                        class="fa-solid fa-file-invoice text-cyan-400"></i> Text Extraction & Structured Conversion</h3>
+                <p class="text-slate-450 text-xs mb-6">Convert data from any unformatted layout (scans, PDFs, images)
+                    into machine-perfect structured configurations. Hover over elements on the document to view
+                    corresponding parsed JSON paths.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch pt-2">
+                    <!-- Unstructured Invoice Layout -->
+                    <div
+                        class="md:col-span-6 bg-slate-900/60 p-6 rounded-2xl border border-slate-800 flex flex-col gap-6 relative">
+                        <div
+                            class="absolute top-3 right-3 text-[10px] uppercase font-bold text-rose-500 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/25">
+                            Raw Incoming Document</div>
+
+                        <div class="border-b border-slate-800 pb-4">
+                            <h4 class="text-md font-bold tracking-wide">GLOBAL FREIGHT CORP</h4>
+                            <p class="text-[10px] text-slate-500">Shipping Invoice Scanned JPG</p>
+                        </div>
+
+                        <!-- Interactive Invoice Details Info -->
+                        <div class="space-y-4 text-xs">
+                            <div class="invoice-hover-item p-2 rounded border border-transparent hover:border-cyan-500/50 hover:bg-slate-950/60 cursor-pointer transition-all"
+                                data-target="invoice_id">
+                                <span class="text-slate-550 block text-[9px] uppercase tracking-wider font-semibold">Ref
+                                    Number</span>
+                                <span class="font-bold font-mono">Invoice #: INV-2026-9481</span>
+                            </div>
+                            <div class="invoice-hover-item p-2 rounded border border-transparent hover:border-cyan-500/50 hover:bg-slate-950/60 cursor-pointer transition-all"
+                                data-target="shipping_destination">
+                                <span
+                                    class="text-slate-550 block text-[9px] uppercase tracking-wider font-semibold">Destination
+                                    Address</span>
+                                <span class="font-semibold">Gate 14, Heathrow Cargo Terminal 4, London, UK</span>
+                            </div>
+
+                            <table class="w-full text-left text-[11px]">
+                                <thead>
+                                    <tr class="border-b border-slate-800 text-slate-500">
+                                        <th class="pb-1 font-semibold">Cargo Description</th>
+                                        <th class="pb-1 text-right font-semibold">Net Weight (kg)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="invoice-hover-item cursor-pointer border-b border-slate-800/40 hover:bg-slate-950/60"
+                                        data-target="item_1">
+                                        <td class="py-2 font-mono">Li-Ion Battery Modules (UN3480)</td>
+                                        <td class="py-2 text-right font-mono">12,450.00</td>
+                                    </tr>
+                                    <tr class="invoice-hover-item cursor-pointer border-b border-slate-800/40 hover:bg-slate-950/60"
+                                        data-target="item_2">
+                                        <td class="py-2 font-mono">Precision Sensor Mounting Brackets</td>
+                                        <td class="py-2 text-right font-mono">1,820.50</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="invoice-hover-item p-2 rounded border border-transparent hover:border-cyan-500/50 hover:bg-slate-950/60 cursor-pointer transition-all flex justify-between items-center"
+                                data-target="total_costs">
+                                <span class="text-slate-450 uppercase tracking-widest text-[9px] font-bold">Consolidated
+                                    Valuation</span>
+                                <span class="font-extrabold text-cyan-400 text-sm font-mono">$184,395.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Structured JSON Database Target Outputs -->
+                    <div
+                        class="md:col-span-6 bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center border-b border-slate-900 pb-3 mb-4">
+                                <span
+                                    class="text-[10px] uppercase font-bold tracking-widest text-cyan-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-code"></i> Structured JSON Schema Output
+                                </span>
+                                <span class="text-[9px] uppercase font-semibold text-slate-500">Auto-Validated</span>
+                            </div>
+                            <pre class="text-[11px] font-mono leading-relaxed text-slate-400 overflow-x-auto"><code id="invoice-json-code">{
+  <span class="json-key" id="json-invoice_id">"invoice_id"</span>: <span class="text-amber-400">"INV-2026-9481"</span>,
+  <span class="json-key" id="json-shipping_destination">"destination_address"</span>: {
+    <span class="text-slate-500">"hub"</span>: <span class="text-amber-400">"Heathrow Cargo Terminal 4"</span>,
+    <span class="text-slate-500">"city"</span>: <span class="text-amber-400">"London"</span>,
+    <span class="text-slate-500">"country"</span>: <span class="text-amber-400">"UK"</span>
+  },
+  <span class="json-key" id="json-cargo_items">"cargo_items"</span>: [
+    {
+      <span class="json-key" id="json-item_1">"sku"</span>: <span class="text-amber-400">"UN3480-LI-ION"</span>,
+      <span class="text-slate-500">"weight_kg"</span>: <span class="text-cyan-400">12450.00</span>
+    },
+    {
+      <span class="json-key" id="json-item_2">"sku"</span>: <span class="text-amber-400">"BRK-PREC-SENS"</span>,
+      <span class="text-slate-500">"weight_kg"</span>: <span class="text-cyan-400">1820.50</span>
+    }
+  ],
+  <span class="json-key" id="json-total_costs">"total_valuation_usd"</span>: <span class="text-cyan-400 font-bold">184395.00</span>
+}</code></pre>
+                        </div>
+                        <div class="text-[10px] text-slate-550 border-t border-slate-900 pt-3 mt-4">
+                            Matching structural values will blink in cyan coordinates upon hovering key items.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. NLP & NER PLAYGROUND -->
+            <div id="portfolio-play-nlp" class="portfolio-play-block hidden transition-opacity duration-300">
+                <h3 class="text-xl font-bold mb-2 flex items-center gap-2"><i
+                        class="fa-solid fa-align-left text-cyan-400"></i> Named Entity Recognition (NER) Workspace</h3>
+                <p class="text-slate-450 text-xs mb-6">High-end dialog and token alignment. Toggle class tags below to
+                    filter highlighted entity classes across our database text parser.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch pt-2">
+                    <!-- NLP Highlight block -->
+                    <div
+                        class="md:col-span-8 bg-slate-900/60 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                        <div id="ner-text-container" class="text-sm leading-8 text-slate-300 font-medium">
+                            On <span
+                                class="ner-tag ner-date bg-purple-500/25 border border-purple-500/40 text-purple-300 px-2 py-0.5 rounded font-mono text-xs"
+                                data-entity="date">Friday, July 3rd, 2026</span>, lead developer <span
+                                class="ner-tag ner-per bg-sky-500/25 border border-sky-500/40 text-sky-300 px-2 py-0.5 rounded font-mono text-xs"
+                                data-entity="person">Person</span> from the engineering division of <span
+                                class="ner-tag ner-org bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 px-2 py-0.5 rounded font-mono text-xs"
+                                data-entity="org">Google DeepMind</span> orchestrated a semantic migration module in
+                            <span
+                                class="ner-tag ner-loc bg-amber-500/25 border border-amber-500/40 text-amber-300 px-2 py-0.5 rounded font-mono text-xs"
+                                data-entity="location">London, UK</span>. The project involved restructuring
+                            multi-format data vectors into the new <span
+                                class="ner-tag ner-prod bg-rose-500/25 border border-rose-500/40 text-rose-300 px-2 py-0.5 rounded font-mono text-xs"
+                                data-entity="product">Text Extraction Suite v4.2</span> pipeline, achieving high QA
+                            score guidelines.
+                        </div>
+                        <div class="text-[10px] text-slate-500 mt-6 border-t border-slate-800/50 pt-3">
+                            Hover over entity tags to inspect detailed class parameters and model confidence statistics.
+                        </div>
+                    </div>
+
+                    <!-- Filters checklist -->
+                    <div class="md:col-span-4 bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-5">
+                        <h4
+                            class="text-xs font-bold uppercase tracking-wider text-slate-450 border-b border-slate-900 pb-2">
+                            Label Parameters</h4>
+
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 text-xs select-none cursor-pointer">
+                                <input type="checkbox" checked onchange="toggleNEREntity('person', this)"
+                                    class="accent-sky-400 h-4 w-4 rounded bg-slate-900 border-slate-800">
+                                <span class="w-3 h-3 rounded bg-sky-500/50 border border-sky-400"></span>
+                                <span class="font-bold text-slate-200">Person</span>
+                            </label>
+                            <label class="flex items-center gap-3 text-xs select-none cursor-pointer">
+                                <input type="checkbox" checked onchange="toggleNEREntity('org', this)"
+                                    class="accent-cyan-400 h-4 w-4 rounded bg-slate-900 border-slate-800">
+                                <span class="w-3 h-3 rounded bg-cyan-500/50 border border-cyan-400"></span>
+                                <span class="font-bold text-slate-200">Organization</span>
+                            </label>
+                            <label class="flex items-center gap-3 text-xs select-none cursor-pointer">
+                                <input type="checkbox" checked onchange="toggleNEREntity('date', this)"
+                                    class="accent-purple-400 h-4 w-4 rounded bg-slate-900 border-slate-800">
+                                <span class="w-3 h-3 rounded bg-purple-500/50 border border-purple-400"></span>
+                                <span class="font-bold text-slate-200">Date / Time</span>
+                            </label>
+                            <label class="flex items-center gap-3 text-xs select-none cursor-pointer">
+                                <input type="checkbox" checked onchange="toggleNEREntity('location', this)"
+                                    class="accent-amber-400 h-4 w-4 rounded bg-slate-900 border-slate-800">
+                                <span class="w-3 h-3 rounded bg-amber-500/50 border border-amber-400"></span>
+                                <span class="font-bold text-slate-200">Location</span>
+                            </label>
+                            <label class="flex items-center gap-3 text-xs select-none cursor-pointer">
+                                <input type="checkbox" checked onchange="toggleNEREntity('product', this)"
+                                    class="accent-rose-400 h-4 w-4 rounded bg-slate-900 border-slate-800">
+                                <span class="w-3 h-3 rounded bg-rose-500/50 border border-rose-400"></span>
+                                <span class="font-bold text-slate-200">Product / Suite</span>
+                            </label>
+                        </div>
+
+                        <div
+                            class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 text-[10px] text-slate-400 leading-relaxed">
+                            <span class="font-bold block text-slate-200 mb-1">Entity Pipeline Standard:</span>
+                            We export formatted tokens matching standard SpaCy, HuggingFace, and NLTK dataset
+                            specifications.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. AUDIO & TIMELINE PLAYGROUND -->
+            <div id="portfolio-play-audio" class="portfolio-play-block hidden transition-opacity duration-300">
+                <h3 class="text-xl font-bold mb-2 flex items-center gap-2"><i
+                        class="fa-solid fa-microphone text-cyan-400"></i> Timestamped Speaker Diarization</h3>
+                <p class="text-slate-450 text-xs mb-6">Multi-speaker diarization and utterance timestamps. Run the
+                    simulation to trace speaker turn alignment mappings.</p>
+
+                <div class="space-y-6 pt-2">
+                    <!-- Control Waveform -->
+                    <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 flex flex-col gap-4">
+                        <div class="flex items-center gap-4">
+                            <button id="btn-audio-play" onclick="controlAudioDemo()"
+                                class="w-12 h-12 rounded-full border border-cyan-500/40 bg-cyan-500/10 flex items-center justify-center text-cyan-400 hover:scale-105 transition cursor-pointer">
+                                <i id="icon-audio-play" class="fa-solid fa-play text-sm"></i>
+                            </button>
+                            <div>
+                                <span class="text-xs font-bold text-slate-200">Acoustic Audio Stem #D-4081</span>
+                                <p class="text-[10px] text-slate-500">Duration: 00:08 | Channels: 2 Stereo</p>
+                            </div>
+                        </div>
+
+                        <!-- Waveform visualization -->
+                        <div
+                            class="relative h-16 w-full flex items-center gap-0.5 bg-slate-950 p-2 rounded-xl overflow-hidden">
+                            <div class="audio-wave-bar bg-cyan-500/40 h-8 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-cyan-500/35 h-10 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-cyan-500/50 h-6 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-violet-500/40 h-10 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-violet-500/45 h-12 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-violet-500/30 h-14 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-cyan-500/40 h-8 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-cyan-500/50 h-10 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-cyan-500/45 h-12 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-violet-500/40 h-7 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-violet-500/50 h-9 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-violet-500/35 h-6 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-cyan-500/40 h-10 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-cyan-500/30 h-8 flex-1 rounded-sm"></div>
+                            <div class="audio-wave-bar bg-cyan-500/40 h-6 flex-1 rounded-sm"></div>
+
+                            <!-- Timeline playback head -->
+                            <div id="audio-playback-head"
+                                class="absolute top-0 bottom-0 left-0 w-0.5 bg-emerald-400 z-10 shadow-[0_0_10px_#10b981]"
+                                style="transition: left 0.1s linear;"></div>
+                        </div>
+
+                        <!-- Speaker Segment Timeline tracker -->
+                        <div
+                            class="h-6 w-full flex rounded-lg overflow-hidden text-[9px] uppercase font-bold tracking-wider relative border border-slate-950">
+                            <div class="bg-cyan-500/25 border-r border-slate-950 flex items-center justify-center text-cyan-400"
+                                style="width: 35%;">Speaker A (0.0s - 2.8s)</div>
+                            <div class="bg-purple-500/25 border-r border-slate-950 flex items-center justify-center text-purple-400"
+                                style="width: 25%;">Speaker B (2.8s - 4.8s)</div>
+                            <div class="bg-cyan-500/25 border-r border-slate-950 flex items-center justify-center text-cyan-400"
+                                style="width: 40%;">Speaker A (4.8s - 8.0s)</div>
+                        </div>
+                    </div>
+
+                    <!-- Transcript Dialogue Cards -->
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                        <h4
+                            class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-900 pb-2">
+                            Interactive Output Transcript</h4>
+
+                        <div class="space-y-3 max-h-48 overflow-y-auto pr-2 text-xs">
+                            <div id="audio-phrase-1"
+                                class="audio-phrase p-3 rounded-xl border border-slate-900 bg-slate-900/30 transition-all flex items-start gap-4">
+                                <span class="font-bold text-cyan-400 font-mono tracking-wide w-20 shrink-0">Speaker
+                                    A</span>
+                                <div>
+                                    <span class="text-[9px] text-slate-500 block mb-1">00:00.0 - 00:02.8</span>
+                                    <p class="text-slate-300">Welcome back. The new structural data model pipelines look
+                                        highly stabilized.</p>
+                                </div>
+                            </div>
+                            <div id="audio-phrase-2"
+                                class="audio-phrase p-3 rounded-xl border border-slate-900 bg-slate-900/30 transition-all flex items-start gap-4">
+                                <span class="font-bold text-purple-400 font-mono tracking-wide w-20 shrink-0">Speaker
+                                    B</span>
+                                <div>
+                                    <span class="text-[9px] text-slate-500 block mb-1">00:02.8 - 00:04.8</span>
+                                    <p class="text-slate-300">Absolutely, all handwriting samples have been converted
+                                        into clean JSON schemas.</p>
+                                </div>
+                            </div>
+                            <div id="audio-phrase-3"
+                                class="audio-phrase p-3 rounded-xl border border-slate-900 bg-slate-900/30 transition-all flex items-start gap-4">
+                                <span class="font-bold text-cyan-400 font-mono tracking-wide w-20 shrink-0">Speaker
+                                    A</span>
+                                <div>
+                                    <span class="text-[9px] text-slate-500 block mb-1">00:04.8 - 00:08.0</span>
+                                    <p class="text-slate-300">Perfect. Let's upload these to the validation segment
+                                        databases immediately.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. MEDICAL IMAGE & SEGMENTATION PLAYGROUND -->
+            <div id="portfolio-play-medical" class="portfolio-play-block hidden transition-opacity duration-300">
+                <h3 class="text-xl font-bold mb-2 flex items-center gap-2"><i
+                        class="fa-solid fa-heart-pulse text-cyan-400"></i> Medical Image & Segmentation Modeling</h3>
+                <p class="text-slate-450 text-xs mb-6">Radiological and cell histopathology annotation workspace. Select
+                    the target method to toggle between precise polygon tracing, 3D DICOM volume rendering, and semantic
+                    segmentation.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch pt-2">
+                    <!-- Slice scan display panel -->
+                    <div
+                        class="md:col-span-7 bg-slate-900/60 p-6 rounded-2xl border border-slate-800 flex items-center justify-center relative min-h-[300px]">
+                        <div id="med-slice-mode-label"
+                            class="absolute top-3 left-3 text-[10px] text-mono text-cyan-300 bg-cyan-950/60 border border-cyan-800/40 px-2 py-0.5 rounded">
+                            Mode: 3D DICOM Volumetric Masking</div>
+
+                        <!-- Simulated slice graphic using dynamic vector box -->
+                        <div
+                            class="w-64 h-64 border border-slate-800 rounded-full flex items-center justify-center relative overflow-hidden bg-slate-950 shadow-inner">
+
+                            <!-- Background slice organ/cell structure -->
+                            <div id="med-slice-graphic-bg"
+                                class="w-48 h-48 rounded-full bg-slate-900 filter blur-lg opacity-80 transition-all duration-300"
+                                style="transform: scale(1.0); background-image: radial-gradient(circle, #334155 0%, #0f172a 70%);">
+                            </div>
+
+                            <!-- Bounded anomaly (Solid tumor/3D DICOM target overlay) -->
+                            <div id="med-slice-graphic-tumor"
+                                class="absolute w-12 h-8 bg-rose-500/60 rounded-full filter blur-md border border-rose-400/80 cursor-default opacity-85 transition-all duration-200"
+                                style="left: 45%; top: 40%;"></div>
+
+                            <!-- Polygon Annotation SVG Overlay -->
+                            <svg id="med-polygon-overlay" class="absolute inset-0 w-full h-full pointer-events-none"
+                                style="display: none;">
+                                <!-- Dynamic coordinates driven by slice index -->
+                                <polygon id="med-poly-shape" points="100,120 160,110 180,150 140,180 90,160"
+                                    fill="rgba(0, 242, 254, 0.25)" stroke="#00f2fe" stroke-width="2" />
+                                <g id="med-poly-vertices">
+                                    <circle id="v1" cx="100" cy="120" r="3.5" fill="#00f2fe" stroke="#000"
+                                        stroke-width="1" />
+                                    <circle id="v2" cx="160" cy="110" r="3.5" fill="#00f2fe" stroke="#000"
+                                        stroke-width="1" />
+                                    <circle id="v3" cx="180" cy="150" r="3.5" fill="#00f2fe" stroke="#000"
+                                        stroke-width="1" />
+                                    <circle id="v4" cx="140" cy="180" r="3.5" fill="#00f2fe" stroke="#000"
+                                        stroke-width="1" />
+                                    <circle id="v5" cx="90" cy="160" r="3.5" fill="#00f2fe" stroke="#000"
+                                        stroke-width="1" />
+                                </g>
+                            </svg>
+
+                            <!-- Semantic Pathology dashed boundary overlay -->
+                            <div id="med-semantic-outline"
+                                class="absolute w-36 h-36 border-2 border-dashed border-emerald-500/50 rounded-full animate-[spin_40s_linear_infinite]"
+                                style="display: none;"></div>
+                        </div>
+
+                        <!-- Slice coordinates display overlay -->
+                        <div class="absolute bottom-3 right-3 text-right text-[10px] text-slate-500 font-mono">
+                            <div>Dimension: 512 x 512 px</div>
+                            <div>Thickness: 1.25 mm</div>
+                        </div>
+                    </div>
+
+                    <!-- Slice Controls -->
+                    <div
+                        class="md:col-span-5 bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                        <div class="space-y-6">
+                            <h4
+                                class="text-xs font-bold uppercase tracking-wider text-slate-455 border-b border-slate-900 pb-2">
+                                Calibration Console</h4>
+
+                            <!-- Annotation Method Selector -->
+                            <div>
+                                <label class="text-xs font-semibold text-slate-300 block mb-2">Segmentation
+                                    Method</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="setMedicalMethod('polygon')" id="med-method-polygon"
+                                        class="text-center py-2 px-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-450 font-bold text-[9px] uppercase tracking-wider cursor-pointer transition-all">
+                                        Polygon Tracing
+                                    </button>
+                                    <button onclick="setMedicalMethod('dicom')" id="med-method-dicom"
+                                        class="text-center py-2 px-1 rounded-lg bg-cyan-950/45 border border-cyan-500/40 text-cyan-300 font-bold text-[9px] uppercase tracking-wider cursor-pointer transition-all">
+                                        3D DICOM Mask
+                                    </button>
+                                    <button onclick="setMedicalMethod('semantic')" id="med-method-semantic"
+                                        class="text-center py-2 px-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-450 font-bold text-[9px] uppercase tracking-wider cursor-pointer transition-all">
+                                        Semantic Path
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Slide Depth controller -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-xs font-semibold text-slate-350">Slice Frame Index</label>
+                                    <span id="med-slide-value"
+                                        class="text-xs font-bold text-cyan-400 bg-cyan-950/80 border border-cyan-800/60 px-2 py-0.5 rounded font-mono">Slice
+                                        18 / 40</span>
+                                </div>
+                                <input type="range" min="1" max="40" value="18" oninput="adjustMedSlice(this.value)"
+                                    class="w-full accent-cyan-400 bg-slate-900 h-1.5 rounded-lg cursor-ew-resize">
+                            </div>
+
+                            <!-- Opacity depth controller -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-xs font-semibold text-slate-350">Mask Layer Opacity</label>
+                                    <span id="med-opacity-value"
+                                        class="text-xs font-bold text-cyan-400 bg-cyan-950/80 border border-cyan-800/60 px-2 py-0.5 rounded font-mono">80%</span>
+                                </div>
+                                <input type="range" min="0" max="100" value="80" oninput="adjustMedOpacity(this.value)"
+                                    class="w-full accent-cyan-400 bg-slate-900 h-1.5 rounded-lg cursor-ew-resize">
+                            </div>
+
+                            <!-- Target filter -->
+                            <div class="space-y-3">
+                                <span
+                                    class="block text-[10px] uppercase font-bold text-slate-550 tracking-wider">Segmentation
+                                    Target Class</span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="toggleMedMask('tumor')" id="med-mask-tumor-btn"
+                                        class="flex-1 text-center py-2 px-3 rounded-lg bg-rose-950/40 border border-rose-500/40 text-rose-300 font-bold text-[10px] uppercase tracking-wider cursor-pointer">
+                                        Carcinoma Mask
+                                    </button>
+                                    <button onclick="toggleMedMask('structure')" id="med-mask-struct-btn"
+                                        class="flex-1 text-center py-2 px-3 rounded-lg bg-slate-900 border border-slate-800 text-slate-450 font-bold text-[10px] uppercase tracking-wider cursor-pointer">
+                                        Anatomical Shell
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-900 pt-4 mt-6">
+                            <span class="flex items-center gap-2 text-[10px] text-slate-500">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i> Fully HIPAA Validation
+                                Compliant
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TAXONOMY OF THE DATA LABELING UNIVERSE -->
+        <div class="mb-20">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span
+                    class="text-xs font-bold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full text-glow">The
+                    Big Picture</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-4 mb-4 text-glow-gradient">The Data Labeling Universe
+                </h2>
+                <p class="text-slate-400 text-sm">Every data classification modality that exists in artificial
+                    intelligence, designed for state-of-the-art models.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Modality 1: Computer Vision (Image) -->
+                <div class="card-3d group">
+                    <div class="card-3d-content flex flex-col justify-between h-full">
+                        <div>
+                            <div class="text-3xl text-cyan-400 mb-5 group-hover:scale-105 transition"><i
+                                    class="fa-regular fa-image"></i></div>
+                            <h4 class="text-lg font-bold mb-3 text-slate-100">1. Computer Vision (Image)</h4>
+                            <p class="text-slate-450 text-xs leading-relaxed mb-6">High-accuracy static image annotation
+                                and polygon instance outline generation.</p>
+
+                            <ul
+                                class="space-y-2 text-[11px] text-slate-400 font-medium border-t border-slate-900/60 pt-4">
+                                <li><i class="fa-solid fa-circle-nodes text-cyan-400 mr-2"></i> Bounding Boxes & Cuboids
+                                    (2D/3D)</li>
+                                <li><i class="fa-solid fa-vector-square text-cyan-400 mr-2"></i> Polygon Instance
+                                    Segmentation</li>
+                                <li><i class="fa-solid fa-wave-square text-cyan-400 mr-2"></i> Semantic & Panoptic
+                                    Masking</li>
+                                <li><i class="fa-solid fa-child text-cyan-400 mr-2"></i> Pose, Joint, & Keypoint
+                                    Tracking</li>
+                                <li><i class="fa-solid fa-road text-cyan-400 mr-2"></i> Polyline Lane & Lane Edge
+                                    Mapping</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modality 2: Video Labeling & Tracking -->
+                <div class="card-3d group">
+                    <div class="card-3d-content flex flex-col justify-between h-full">
+                        <div>
+                            <div class="text-3xl text-cyan-400 mb-5 group-hover:scale-105 transition"><i
+                                    class="fa-solid fa-video"></i></div>
+                            <h4 class="text-lg font-bold mb-3 text-slate-100">2. Video Labeling & Tracking</h4>
+                            <p class="text-slate-450 text-xs leading-relaxed mb-6">Frame-by-frame object tracking,
+                                sequence event mapping, and bounding box path interpolation.</p>
+
+                            <ul
+                                class="space-y-2 text-[11px] text-slate-400 font-medium border-t border-slate-900/60 pt-4">
+                                <li><i class="fa-solid fa-circle-right text-cyan-400 mr-2"></i> Multi-Frame Box
+                                    Interpolation</li>
+                                <li><i class="fa-solid fa-arrows-spin text-cyan-400 mr-2"></i> Object Tracking &
+                                    Re-Identification</li>
+                                <li><i class="fa-solid fa-clock text-cyan-400 mr-2"></i> Event & Action Localization
+                                </li>
+                                <li><i class="fa-solid fa-wind text-cyan-400 mr-2"></i> Optical Flow & Vector Mapping
+                                </li>
+                                <li><i class="fa-solid fa-mask text-cyan-400 mr-2"></i> Video Object Segmentation (VOS)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modality 3: Text Extraction & Structuring -->
+                <div class="card-3d group">
+                    <div class="card-3d-content flex flex-col justify-between h-full">
+                        <div>
+                            <div class="text-3xl text-cyan-400 mb-5 group-hover:scale-105 transition"><i
+                                    class="fa-solid fa-file-invoice"></i></div>
+                            <h4 class="text-lg font-bold mb-3 text-slate-100">3. Text Extraction & Structuring</h4>
+                            <p class="text-slate-450 text-xs leading-relaxed mb-6">Convert unformatted and
+                                layout-complex paperwork to structured database targets.</p>
+
+                            <ul
+                                class="space-y-2 text-[11px] text-slate-400 font-medium border-t border-slate-900/60 pt-4">
+                                <li><i class="fa-solid fa-table text-cyan-400 mr-2"></i> Document grid & Table
+                                    Extraction</li>
+                                <li><i class="fa-solid fa-pen-nib text-cyan-400 mr-2"></i> Handwritten manuscript
+                                    parsing</li>
+                                <li><i class="fa-solid fa-key text-cyan-400 mr-2"></i> Invoice Schema Key-Value Mapping
+                                </li>
+                                <li><i class="fa-solid fa-barcode text-cyan-400 mr-2"></i> E-commerce catalog taxonomy
+                                    tracking</li>
+                                <li><i class="fa-solid fa-receipt text-cyan-400 mr-2"></i> Multi-Receipt normalizations
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modality 4: NLP & NER -->
+                <div class="card-3d group">
+                    <div class="card-3d-content flex flex-col justify-between h-full">
+                        <div>
+                            <div class="text-3xl text-cyan-400 mb-5 group-hover:scale-105 transition"><i
+                                    class="fa-solid fa-align-left"></i></div>
+                            <h4 class="text-lg font-bold mb-3 text-slate-100">4. Natural Language Processing</h4>
+                            <p class="text-slate-450 text-xs leading-relaxed mb-6">Semantic dialogue mapping, token
+                                alignment classification, and entity relationship parsing.</p>
+
+                            <ul
+                                class="space-y-2 text-[11px] text-slate-400 font-medium border-t border-slate-900/60 pt-4">
+                                <li><i class="fa-solid fa-signature text-cyan-400 mr-2"></i> Named Entity Recognition
+                                    (NER)</li>
+                                <li><i class="fa-solid fa-face-smile text-cyan-400 mr-2"></i> Sentiment Classification &
+                                    Tagging</li>
+                                <li><i class="fa-solid fa-language text-cyan-400 mr-2"></i> Intent & Dialog
+                                    classification</li>
+                                <li><i class="fa-solid fa-link text-cyan-400 mr-2"></i> Coreference & Relation
+                                    Extraction</li>
+                                <li><i class="fa-solid fa-spell-check text-cyan-400 mr-2"></i> Translation & Syntactic
+                                    POS tagging</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modality 5: Speech & Audio -->
+                <div class="card-3d group">
+                    <div class="card-3d-content flex flex-col justify-between h-full">
+                        <div>
+                            <div class="text-3xl text-cyan-400 mb-5 group-hover:scale-105 transition"><i
+                                    class="fa-solid fa-microphone"></i></div>
+                            <h4 class="text-lg font-bold mb-3 text-slate-100">5. Speech & Diarization</h4>
+                            <p class="text-slate-450 text-xs leading-relaxed mb-6">Acoustic parsing, speaker separation,
+                                and transcription timeline validation.</p>
+
+                            <ul
+                                class="space-y-2 text-[11px] text-slate-400 font-medium border-t border-slate-900/60 pt-4">
+                                <li><i class="fa-solid fa-quote-left text-cyan-400 mr-2"></i> High-Fidelity Audio
+                                    Transcription</li>
+                                <li><i class="fa-solid fa-users text-cyan-400 mr-2"></i> Speaker Diarization Timestamps
+                                </li>
+                                <li><i class="fa-solid fa-globe text-cyan-400 mr-2"></i> Phonetic & Accent Mapping</li>
+                                <li><i class="fa-solid fa-ear-deaf text-cyan-400 mr-2"></i> Acoustic Incident Sound
+                                    Triggers</li>
+                                <li><i class="fa-solid fa-music text-cyan-400 mr-2"></i> Vocal Sentiment Classification
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modality 6: Medical Image & Segmentation -->
+                <div class="card-3d group">
+                    <div class="card-3d-content flex flex-col justify-between h-full">
+                        <div>
+                            <div class="text-3xl text-cyan-400 mb-5 group-hover:scale-105 transition"><i
+                                    class="fa-solid fa-heart-pulse"></i></div>
+                            <h4 class="text-lg font-bold mb-3 text-slate-100">6. Medical Image & Segmentation</h4>
+                            <p class="text-slate-450 text-xs leading-relaxed mb-6">Radiological scan contouring, cell
+                                histopathology tracing, and DICOM 3D mask modeling.</p>
+
+                            <ul
+                                class="space-y-2 text-[11px] text-slate-400 font-medium border-t border-slate-900/60 pt-4">
+                                <li><i class="fa-solid fa-circle-nodes text-cyan-400 mr-2"></i> 3D DICOM & CT Slice
+                                    Segmentation</li>
+                                <li><i class="fa-solid fa-vector-square text-cyan-400 mr-2"></i> Cellular/Nuclei Polygon
+                                    Tracing</li>
+                                <li><i class="fa-solid fa-bezier-curve text-cyan-400 mr-2"></i> Pathology Boundary
+                                    Segment Rendering</li>
+                                <li><i class="fa-solid fa-notes-medical text-cyan-400 mr-2"></i> Radiology Report Entity
+                                    Mapping</li>
+                                <li><i class="fa-solid fa-crosshairs text-cyan-400 mr-2"></i> Ultrasound Anomaly
+                                    Highlighting</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modality 7: Sensor Fusion & Space -->
+                <div class="card-3d group">
+                    <div class="card-3d-content flex flex-col justify-between h-full">
+                        <div>
+                            <div class="text-3xl text-cyan-400 mb-5 group-hover:scale-105 transition"><i
+                                    class="fa-solid fa-satellite"></i></div>
+                            <h4 class="text-lg font-bold mb-3 text-slate-100">7. Sensor Fusion / Space</h4>
+                            <p class="text-slate-450 text-xs leading-relaxed mb-6">LiDAR Point Cloud objects tracking
+                                and coordinate correlations for Autonomous AI.</p>
+
+                            <ul
+                                class="space-y-2 text-[11px] text-slate-400 font-medium border-t border-slate-900/60 pt-4">
+                                <li><i class="fa-solid fa-cubes text-cyan-400 mr-2"></i> 3D LiDAR Point Cloud
+                                    Segmentation</li>
+                                <li><i class="fa-solid fa-network-wired text-cyan-400 mr-2"></i> Sensor Fusion (LiDAR +
+                                    Camera)</li>
+                                <li><i class="fa-solid fa-satellite-dish text-cyan-400 mr-2"></i> Radar & Sonar Echo
+                                    Tracking</li>
+                                <li><i class="fa-solid fa-map text-cyan-400 mr-2"></i> Geospatial Satellite Labeling
+                                </li>
+                                <li><i class="fa-solid fa-thermometer text-cyan-400 mr-2"></i> Thermal & Depth map
+                                    annotation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modality 8: Generative AI & RLHF -->
+                <div class="card-3d group">
+                    <div class="card-3d-content flex flex-col justify-between h-full">
+                        <div>
+                            <div class="text-3xl text-cyan-400 mb-5 group-hover:scale-105 transition"><i
+                                    class="fa-solid fa-brain"></i></div>
+                            <h4 class="text-lg font-bold mb-3 text-slate-100">8. Generative AI & RLHF</h4>
+                            <p class="text-slate-450 text-xs leading-relaxed mb-6">Alignment rating and instruction
+                                tuning guidelines mapping LLM bounds.</p>
+
+                            <ul
+                                class="space-y-2 text-[11px] text-slate-400 font-medium border-t border-slate-900/60 pt-4">
+                                <li><i class="fa-solid fa-scale-balanced text-cyan-400 mr-2"></i> Pairwise Dialog
+                                    Alignment Ranking</li>
+                                <li><i class="fa-solid fa-shield-cat text-cyan-400 mr-2"></i> Toxicity & Red-Teaming
+                                    annotation</li>
+                                <li><i class="fa-solid fa-compass text-cyan-400 mr-2"></i> SFT Prompt / Answer
+                                    structuring</li>
+                                <li><i class="fa-solid fa-award text-cyan-400 mr-2"></i> Helpfulness & Safety grading
+                                </li>
+                                <li><i class="fa-solid fa-check-double text-cyan-400 mr-2"></i> Factuality verification
+                                    checking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internal Interactive Scriptings -->
+    <script>
+        // Switch Portfolio modalities
+        function switchPortfolioTab(tabKey) {
+            // Remove active classes
+            document.querySelectorAll('.portfolio-tab-btn').forEach(btn => {
+                btn.className = "portfolio-tab-btn px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer hover:border-cyan-500/30 hover:text-slate-100";
+            });
+            document.querySelectorAll('.portfolio-play-block').forEach(block => {
+                block.classList.add('hidden');
+            });
+
+            // Set active states
+            const activeBtn = document.getElementById('tab-btn-' + tabKey);
+            if (activeBtn) {
+                activeBtn.className = "portfolio-tab-btn active px-4 py-2.5 rounded-xl border border-cyan-400 text-slate-100 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(0,242,254,0.15)]";
+            }
+            const activeBlock = document.getElementById('portfolio-play-' + tabKey);
+            if (activeBlock) {
+                activeBlock.classList.remove('hidden');
+            }
+        }
+
+        // --- Text Structuring Interactive Triggers ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.invoice-hover-item').forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    const target = item.getAttribute('data-target');
+                    const jsonElem = document.getElementById('json-' + target);
+                    if (jsonElem) {
+                        jsonElem.classList.add('highlight-active');
+                    }
+                    item.style.borderColor = 'rgba(0, 242, 254, 0.5)';
+                    item.style.backgroundColor = 'rgba(0, 242, 254, 0.05)';
+                });
+                item.addEventListener('mouseleave', () => {
+                    const target = item.getAttribute('data-target');
+                    const jsonElem = document.getElementById('json-' + target);
+                    if (jsonElem) {
+                        jsonElem.classList.remove('highlight-active');
+                    }
+                    item.style.borderColor = 'transparent';
+                    item.style.backgroundColor = 'transparent';
+                });
+            });
+        });
+
+        // --- NLP / NER Filter Triggers ---
+        function toggleNEREntity(className, checkbox) {
+            const tags = document.querySelectorAll('.ner-' + (className === 'person' ? 'per' : (className === 'product' ? 'prod' : (className === 'location' ? 'loc' : className))));
+            tags.forEach(tag => {
+                if (checkbox.checked) {
+                    tag.style.opacity = '1.0';
+                    tag.style.textDecoration = 'none';
+                } else {
+                    tag.style.opacity = '0.3';
+                    tag.style.textDecoration = 'line-through opacity-40';
+                }
+            });
+        }
+
+        // --- Audio playback simulation ---
+        let audioPlaybackInterval = null;
+        let audioPlayProgress = 0;
+        let isAudioPlaying = false;
+
+        function controlAudioDemo() {
+            const btn = document.getElementById('btn-audio-play');
+            const icon = document.getElementById('icon-audio-play');
+            const playhead = document.getElementById('audio-playback-head');
+
+            if (isAudioPlaying) {
+                // Pause
+                clearInterval(audioPlaybackInterval);
+                icon.className = 'fa-solid fa-play text-sm';
+                isAudioPlaying = false;
+            } else {
+                // Play
+                icon.className = 'fa-solid fa-pause text-sm';
+                isAudioPlaying = true;
+
+                audioPlaybackInterval = setInterval(() => {
+                    audioPlayProgress += 1.25; // Speed factor
+                    if (audioPlayProgress > 100) {
+                        audioPlayProgress = 0;
+                        document.querySelectorAll('.audio-phrase').forEach(el => el.classList.remove('highlight-active'));
+                    }
+
+                    playhead.style.left = audioPlayProgress + '%';
+
+                    // Highlight dialogue cards based on time metrics mapping
+                    const pr1 = document.getElementById('audio-phrase-1');
+                    const pr2 = document.getElementById('audio-phrase-2');
+                    const pr3 = document.getElementById('audio-phrase-3');
+
+                    if (audioPlayProgress >= 0 && audioPlayProgress < 35) {
+                        pr1.classList.add('highlight-active');
+                        pr2.classList.remove('highlight-active');
+                        pr3.classList.remove('highlight-active');
+                    } else if (audioPlayProgress >= 35 && audioPlayProgress < 60) {
+                        pr1.classList.remove('highlight-active');
+                        pr2.classList.add('highlight-active');
+                        pr3.classList.remove('highlight-active');
+                    } else if (audioPlayProgress >= 60 && audioPlayProgress <= 100) {
+                        pr1.classList.remove('highlight-active');
+                        pr2.classList.remove('highlight-active');
+                        pr3.classList.add('highlight-active');
+                    }
+                }, 100);
+            }
+        }
+
+        // --- Video Interpolation simulations ---
+        let videoPlaybackInterval = null;
+        let videoPlayFrame = 20;
+        let isVideoPlaying = false;
+
+        function adjustVideoFrame(value) {
+            videoPlayFrame = parseInt(value);
+            const slider = document.getElementById('video-frame-slider');
+            if (slider) slider.value = videoPlayFrame;
+
+            const indicator = document.getElementById('video-frame-indicator');
+            if (indicator) indicator.textContent = 'Frame ' + videoPlayFrame + ' / 100';
+
+            const tarBox = document.getElementById('video-target-box');
+            const tarCoords = document.getElementById('video-target-coords');
+
+            // Mathematical calculations in perspective scaling & coordinates
+            const pct = videoPlayFrame / 100;
+            const leftPos = 20 + pct * 55; // 20% to 75%
+            const topPos = 45 - Math.sin(pct * Math.PI) * 15; // smooth height arc
+            const wSize = 55 + pct * 25; // 55px to 80px
+            const hSize = 40 + pct * 18; // 40px to 58px
+
+            if (tarBox) {
+                tarBox.style.left = leftPos + '%';
+                tarBox.style.top = topPos + '%';
+                tarBox.style.width = wSize + 'px';
+                tarBox.style.height = hSize + 'px';
+            }
+
+            if (tarCoords) {
+                const mapX = Math.round(180 + videoPlayFrame * 4.8);
+                const mapY = Math.round(220 - Math.sin(pct * Math.PI) * 60);
+                tarCoords.textContent = `x:${mapX} y:${mapY}`;
+            }
+        }
+
+        function toggleVideoDemo() {
+            const btn = document.getElementById('btn-video-play');
+            const icon = document.getElementById('icon-video-play');
+
+            if (isVideoPlaying) {
+                // Pause
+                clearInterval(videoPlaybackInterval);
+                if (icon) icon.className = 'fa-solid fa-play text-sm';
+                isVideoPlaying = false;
+            } else {
+                // Play
+                if (icon) icon.className = 'fa-solid fa-pause text-sm';
+                isVideoPlaying = true;
+
+                videoPlaybackInterval = setInterval(() => {
+                    videoPlayFrame += 1;
+                    if (videoPlayFrame > 100) {
+                        videoPlayFrame = 1;
+                    }
+                    adjustVideoFrame(videoPlayFrame);
+                }, 40); // 25 FPS playback speed simulation
+            }
+        }
+
+        function changeVideoTracking(val) {
+            const label = document.querySelector('#portfolio-play-video [class*="Mode: "]');
+            if (label) {
+                if (val === 'linear') {
+                    label.textContent = 'Mode: Linear Bounding Interpolation';
+                } else if (val === 'kalman') {
+                    label.textContent = 'Mode: Kalman Filter Predictor';
+                } else {
+                    label.textContent = 'Mode: Manual Keyframe Spline';
+                }
+            }
+        }
+
+        function toggleVideoTrail(isChecked) {
+            const trail = document.getElementById('video-path-trail');
+            if (trail) {
+                trail.style.display = isChecked ? 'block' : 'none';
+            }
+        }
+
+        // --- Medical Slice scans ---
+        let isMedTumorActive = true;
+        let isMedStructActive = false;
+        let activeMedMethod = 'dicom';
+
+        function setMedicalMethod(method) {
+            activeMedMethod = method;
+
+            // Buttons class styling updates
+            const polygonBtn = document.getElementById('med-method-polygon');
+            const dicomBtn = document.getElementById('med-method-dicom');
+            const semanticBtn = document.getElementById('med-method-semantic');
+
+            const inactiveStyle = "text-center py-2 px-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-450 font-bold text-[9px] uppercase tracking-wider cursor-pointer transition-all";
+            const activeStyle = "text-center py-2 px-1 rounded-lg bg-cyan-950/45 border border-cyan-500/40 text-cyan-300 font-bold text-[9px] uppercase tracking-wider cursor-pointer transition-all";
+
+            if (polygonBtn) polygonBtn.className = inactiveStyle;
+            if (dicomBtn) dicomBtn.className = inactiveStyle;
+            if (semanticBtn) semanticBtn.className = inactiveStyle;
+
+            const modeLabel = document.getElementById('med-slice-mode-label');
+            const tumor = document.getElementById('med-slice-graphic-tumor');
+            const polygonOverlay = document.getElementById('med-polygon-overlay');
+            const semanticOutline = document.getElementById('med-semantic-outline');
+
+            // Toggle visibility layers
+            if (tumor) tumor.style.display = 'none';
+            if (polygonOverlay) polygonOverlay.style.display = 'none';
+            if (semanticOutline) semanticOutline.style.display = 'none';
+
+            if (method === 'polygon') {
+                if (polygonBtn) polygonBtn.className = activeStyle;
+                if (polygonOverlay) polygonOverlay.style.display = 'block';
+                if (modeLabel) modeLabel.textContent = 'Mode: Polygon Cell Contour Painting';
+            } else if (method === 'dicom') {
+                if (dicomBtn) dicomBtn.className = activeStyle;
+                if (tumor) tumor.style.display = 'block';
+                if (modeLabel) modeLabel.textContent = 'Mode: 3D DICOM Volumetric Masking';
+            } else if (method === 'semantic') {
+                if (semanticBtn) semanticBtn.className = activeStyle;
+                if (semanticOutline) semanticOutline.style.display = 'block';
+                if (modeLabel) modeLabel.textContent = 'Mode: Semantic Pathology Boundary';
+            }
+
+            // Re-render based on current slice slider
+            const slider = document.querySelector('input[oninput*="adjustMedSlice"]');
+            if (slider) {
+                adjustMedSlice(slider.value);
+            }
+        }
+
+        function adjustMedSlice(value) {
+            const indicator = document.getElementById('med-slide-value');
+            if (indicator) indicator.textContent = 'Slice ' + value + ' / 40';
+
+            // Change tumor mock coordinates and graphic scale
+            const tumor = document.getElementById('med-slice-graphic-tumor');
+            const bg = document.getElementById('med-slice-graphic-bg');
+            const valNum = parseInt(value);
+
+            const scaleFactor = 0.5 + (valNum / 40) * 0.7;
+            if (bg) bg.style.transform = `scale(${scaleFactor})`;
+
+            // Adjust position factor
+            const lFactor = 40 + (valNum % 8) * 2;
+            const tFactor = 35 + (valNum % 6) * 2;
+            if (tumor) {
+                tumor.style.left = lFactor + '%';
+                tumor.style.top = tFactor + '%';
+            }
+
+            // Change size coordinates
+            const tumorSize = 10 + (valNum % 10) * 1.5;
+            if (tumor) {
+                tumor.style.width = tumorSize + 'px';
+                tumor.style.height = (tumorSize * 0.7) + 'px';
+            }
+
+            // Update polygon points dynamically
+            const polyShape = document.getElementById('med-poly-shape');
+            const xShift = (valNum % 5) * 4;
+            const yShift = (valNum % 4) * 4;
+            const p1 = [90 + xShift, 110 + yShift];
+            const p2 = [150 + xShift, 95 - yShift];
+            const p3 = [185 - xShift, 135 + yShift];
+            const p4 = [155 + xShift, 185 - yShift];
+            const p5 = [85 - xShift, 165 + yShift];
+
+            if (polyShape) {
+                polyShape.setAttribute('points', `${p1.join(',')} ${p2.join(',')} ${p3.join(',')} ${p4.join(',')} ${p5.join(',')}`);
+            }
+
+            const v1 = document.getElementById('v1');
+            const v2 = document.getElementById('v2');
+            const v3 = document.getElementById('v3');
+            const v4 = document.getElementById('v4');
+            const v5 = document.getElementById('v5');
+
+            if (v1) { v1.setAttribute('cx', p1[0]); v1.setAttribute('cy', p1[1]); }
+            if (v2) { v2.setAttribute('cx', p2[0]); v2.setAttribute('cy', p2[1]); }
+            if (v3) { v3.setAttribute('cx', p3[0]); v3.setAttribute('cy', p3[1]); }
+            if (v4) { v4.setAttribute('cx', p4[0]); v4.setAttribute('cy', p4[1]); }
+            if (v5) { v5.setAttribute('cx', p5[0]); v5.setAttribute('cy', p5[1]); }
+        }
+
+        function adjustMedOpacity(value) {
+            const indicator = document.getElementById('med-opacity-value');
+            if (indicator) indicator.textContent = value + '%';
+
+            const tumor = document.getElementById('med-slice-graphic-tumor');
+            if (tumor) tumor.style.opacity = (value / 100.0);
+
+            const polyOverlay = document.getElementById('med-polygon-overlay');
+            if (polyOverlay) polyOverlay.style.opacity = (value / 100.0);
+
+            const semanticOutline = document.getElementById('med-semantic-outline');
+            if (semanticOutline) semanticOutline.style.opacity = (value / 100.0);
+        }
+
+        function toggleMedMask(type) {
+            const tumor = document.getElementById('med-slice-graphic-tumor');
+            const polyOverlay = document.getElementById('med-polygon-overlay');
+            const bg = document.getElementById('med-slice-graphic-bg');
+            const tumorBtn = document.getElementById('med-mask-tumor-btn');
+            const structBtn = document.getElementById('med-mask-struct-btn');
+
+            if (type === 'tumor') {
+                isMedTumorActive = !isMedTumorActive;
+                if (isMedTumorActive) {
+                    if (activeMedMethod === 'dicom' && tumor) tumor.style.display = 'block';
+                    if (activeMedMethod === 'polygon' && polyOverlay) polyOverlay.style.display = 'block';
+                    if (tumorBtn) tumorBtn.className = "flex-1 text-center py-2 px-3 rounded-lg bg-rose-950/40 border border-rose-500/40 text-rose-300 font-bold text-[10px] uppercase tracking-wider cursor-pointer";
+                } else {
+                    if (tumor) tumor.style.display = 'none';
+                    if (polyOverlay) polyOverlay.style.display = 'none';
+                    if (tumorBtn) tumorBtn.className = "flex-1 text-center py-2 px-3 rounded-lg bg-slate-900 border border-slate-800 text-slate-450 font-bold text-[10px] uppercase tracking-wider cursor-pointer";
+                }
+            } else {
+                isMedStructActive = !isMedStructActive;
+                if (isMedStructActive) {
+                    if (bg) {
+                        bg.style.filter = 'none';
+                        bg.style.border = '2px dashed rgba(0, 242, 254, 0.4)';
+                        bg.style.borderRadius = '50%';
+                    }
+                    if (structBtn) structBtn.className = "flex-1 text-center py-2 px-3 rounded-lg bg-cyan-950/40 border border-cyan-500/40 text-cyan-300 font-bold text-[10px] uppercase tracking-wider cursor-pointer";
+                } else {
+                    if (bg) {
+                        bg.style.filter = 'blur(18px)';
+                        bg.style.border = 'none';
+                    }
+                    if (structBtn) structBtn.className = "flex-1 text-center py-2 px-3 rounded-lg bg-slate-900 border border-slate-800 text-slate-450 font-bold text-[10px] uppercase tracking-wider cursor-pointer";
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Modality Tab Styling overrides */
+        .portfolio-tab-btn.active {
+            border-color: #00f2fe !important;
+            color: #f1f5f9 !important;
+            background: rgba(0, 242, 254, 0.1) !important;
+        }
+
+        /* Hover elements indicators */
+        .highlight-active {
+            background-color: rgba(0, 242, 254, 0.14) !important;
+            color: #00f2fe !important;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+            border-color: rgba(0, 242, 254, 0.4) !important;
+            border-radius: 4px;
+            padding: 1px 4px;
+        }
+
+        .json-key {
+            color: #f1f5f9;
+            transition: all 0.25s ease;
+        }
+
+        /* Sound bars dynamic pulsing keys */
+        .audio-phrase {
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Audio Wave Equalizer Simulators */
+        @keyframes pulse-wave {
+            0% {
+                transform: scaleY(0.7);
+            }
+
+            100% {
+                transform: scaleY(1.4);
+            }
+        }
+
+        #btn-audio-play:hover {
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+        }
+    </style>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 text-center text-slate-500 text-sm relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <span class="font-bold text-slate-400 flex items-center gap-2">
+                <i class="fa-solid fa-brain text-cyan-400"></i> ANNOTATE.AI
+            </span>
+            <p>&copy; 2026 AI Annotation Services. All rights reserved.</p>
+            <div class="flex space-x-6 text-slate-400 font-medium text-xs">
+                <a href="about.html" class="hover:text-cyan-400 transition">About</a>
+                <a href="services.html" class="hover:text-cyan-400 transition">Services</a>
+                <a href="pricing.html" class="hover:text-cyan-400 transition">Pricing</a>
+                <a href="contact.html" class="hover:text-cyan-400 transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
